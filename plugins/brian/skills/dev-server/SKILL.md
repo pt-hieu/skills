@@ -14,6 +14,7 @@ It applies inside a Rex terminal, where `REX_SESSION` and `REX_BLOCK` are set. A
 - **Process.** Each long-running process runs in its own floating layer of your window, and the layer is minimized. Minimized, the process stays out of Brian's way, and he can open the layer whenever he wants to watch it. `session.new_layer` creates the layer from a `com.superlogical.terminal.shell` block whose `options` carry the `cwd` and the `command`, and `session.set_layer_state` minimizes it. `rex api describe` prints the schema of each.
 - **Page.** When the process serves a web page, one `terminal-browser` tab shows that page in a split to the right of your pane. Brian then watches the page change while you work, and what you check is what he sees. The `terminal-browser` skill has the commands. `terminal-browser ls` tells you whether a tab already shows the URL; reuse that tab, because each `open` or `new-tab` adds another one.
 - **Focus.** Your pane has focus. A new split takes it, and until `rex focus -s "$REX_SESSION" "$REX_BLOCK"` returns it, Brian's typing lands in the page.
+- **Tailnet.** When Brian is talking to you from his Windows PC, the page is also reachable over Tailscale and he has its tailnet URL.
 
 ## Reading
 
