@@ -39,3 +39,9 @@ The reviewer agents narrate this contract in their Input Contract and Output For
 The severity floors and the coverage statement are recognized from reviewer prose rather than a sentinel token, so they have no greppable string to sweep. The files listed for each must instead agree on which axis owns the finding, what wording the reviewer uses to claim the floor or state its coverage, and that House Rule 3's anti-cosmetic gate does not reach the floors. Changing a floor level, moving ownership between axes, or relaxing the anti-cosmetic carve-out is a multi-file edit.
 
 The `defect_class` field is free prose: reviewers name the defect class in plain words, and the orchestrator renders that phrase on the finding's card; findings merge by file and overlapping line span. The `cleanness` axis (via `review-cleanness.md`) covers the comment rule and reuse hunt plus the behavior-preserving quality angles — efficiency, simplification, and local altitude — and reviewers describe each in plain words (e.g. "redundant work" for reuse/efficiency, "simplification gap" for simplification/local altitude).
+
+## Tokens of setup-coding-standard
+
+| Token | Owner file |
+|---|---|
+| task-line prefix `- **<task name>:**` in a repo's `CODE_MAP.md` | specified by `plugins/brian/skills/setup-coding-standard/references/code-map.md` (Sections, "Where to go for a task"); matched by the `rg -o '^- \*\*[^*]+' CODE_MAP.md` command in the agent-instruction block of the same file, which the skill copies into each repo's `CLAUDE.md` or `AGENTS.md`, so a change to the prefix also reruns the skill on every repo that holds the block |
