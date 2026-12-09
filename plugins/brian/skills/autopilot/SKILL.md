@@ -14,7 +14,7 @@ Every run ends in exactly one of three terminal states, and none of them prompts
 **A normal PR.**
 
 - The change is on a feature branch, in one logical commit made with `brian:commit`, whose message names the design decision. Autopilot's change is a single logical unit, so the commit is not split.
-- The PR title is `[emoji] [concise title]`, and its description is written with the `mattpocock-skills:pr` skill. Autopilot hands that skill the content only it holds: the assumptions register, sorted with high blast radius first and framed "Decisions I made without asking — flag any that are wrong", which leads the description; the verification results; any deferred medium-severity review findings; and any coverage gaps from self-review.
+- The PR title is `[emoji] [concise title]`, and its description is written with the `mattpocock-skills:pr` skill. Autopilot hands that skill the content only it holds: the assumptions register, sorted with high blast radius first and framed "Decisions I made without asking — flag any that are wrong", which leads the description; the verification results; any deferred medium-severity review findings; any coverage gaps from self-review; and a short section naming every environment or tool failure the run worked around (a missing credential, an agent that never returned, an unavailable skill or MCP server), or "none". Nobody watches the run, so a failure worked around and left out of the PR vanishes into a green result.
 - The description covers one final approach. A design revised during review leaves residue ("originally… instead…", two names for one artifact, a superseded approach described as current), and none of it reaches the PR.
 - The PR is opened with the Bitbucket MCP (`mcp__bitbucket__create_pull_request`; in the interface repo, workspace `drovacorp`, repo `interface`, target `master`) or with `gh`, whichever the repo's remotes call for, and its URL is posted to chat.
 
@@ -35,6 +35,7 @@ Every run ends in exactly one of three terminal states, and none of them prompts
 - **No human before the PR.** No pre-implementation question, no `EnterPlanMode` or `ExitPlanMode`, no wait for approval, and no skill or agent that does any of these. That is why the design is reviewed by dispatching the reviewer agents directly rather than through a skill that would put their findings to the user.
 - **No edit on the default branch.** On `main`, `master`, or `develop`, `git switch -c <ticket-or-slug>` comes before the first edit; on any other branch the run stays where it is.
 - **Every loop is bounded**, so the run always reaches a terminal state: three verification attempts, one design-review round, one `brian:scrutinize` pass.
+- **Spend what the work needs.** Nobody is waiting on the run, so it takes the time and subagents the work calls for, within those loop bounds, rather than racing to the PR.
 
 ## What the PR rests on
 
@@ -46,7 +47,7 @@ No human reviews anything before the code is written, so each piece below exists
 | Root cause, for a bug | `brian:diagnose`, inline via the `Skill` tool | — |
 | Prior intent, when escalated | `brian:code-historian` | `sonnet` |
 | Design | one `general-purpose` agent, high effort | `opus` |
-| Design review | `brian:architectural-reviewer` and `brian:root-cause-reviewer` | `sonnet` |
+| Design review | `brian:architectural-reviewer` and `brian:root-cause-reviewer` | `opus` |
 | Implementation | you, or one subagent per independent unit | `sonnet` |
 | Self-review | `brian:scrutinize`, via the `Skill` tool | its own |
 
@@ -107,4 +108,4 @@ The run is long enough to be compacted, so once the tree is known to be clean, r
 - Every Test-plan item has an implemented test, and the Verification commands and named tests pass.
 - `brian:scrutinize` ran once; no high-severity finding is unaddressed, every medium one is dispositioned, and an `incomplete` verdict's gaps lead the register.
 - The working tree is clean after one commit.
-- The PR is open and its URL is in chat, its body leads with the register sorted by blast radius, and it describes one approach. Or one of the other two terminal states was reached and chat says which.
+- The PR is open and its URL is in chat, its body leads with the register sorted by blast radius, names every environment or tool failure the run worked around (or says none), and it describes one approach. Or one of the other two terminal states was reached and chat says which.

@@ -4,7 +4,7 @@ description: "Use when Brian wants to learn a concept from scratch."
 argument-hint: "[concept]"
 ---
 
-Build a lesson that takes a complete newbie from knowing nothing about a concept to the depth it needs: one scrolling desktop HTML page, written to `<topic>-lesson.html` in the current directory unless Brian names another place. Keep going until the lesson is finished, and stop to ask only when the request doesn't identify a concept to teach. You may launch up to five subagents, the cap Brian set for a run, all `general-purpose` with `model: "opus"`.
+Build a lesson that takes a complete newbie from knowing nothing about a concept to the depth it needs: one scrolling desktop HTML page, written to `<topic>-lesson.html` in the current directory unless Brian names another place. Keep going until the lesson is finished, and stop to ask only when the request doesn't identify a concept to teach. You may launch up to five subagents, the cap Brian set for a run, all `general-purpose` with `model: "opus"`; keep one for the fresh-reader check in "Done when".
 
 ## The lesson
 
