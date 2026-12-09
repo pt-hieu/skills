@@ -71,7 +71,7 @@ Every finding in this section is a **mandated HIGH floor**. State plainly in the
 
 The Claim line must name **the concrete regression class this test fails to catch** — not "this test is tautological" but "a `calculateDiscount` that returns the undiscounted total passes this test unchanged."
 
-The Fix is one of exactly three, never a fourth:
+The Fix is one of these three, because each leaves a test that either pins the behavior or no longer exists, and any other fix keeps the change detector alive:
 
 - Replace the derived expectation with a **hand-written literal** — a value worked out by hand, never computed by the code under test.
 - Assert the **returned value or the observable state change** instead of the call. Replace the real collaborator if it can be run for real; prefer a fake over a mock; mock only network, clock, randomness, or a paid third party.
@@ -88,7 +88,7 @@ A test that a coverage-gap or zero-tests finding asks for has to pass the prohib
 House Rule 8 in the injected `## House Rules` block states the routing floor (a zero-tests diff forces a coverage finding); this section is the canonical home for what that floor requires in the finding's own prose. When `## Zero Tests Flag` is `true`:
 
 - Identify the changed production function with the highest blast radius (public API entry point, shared utility imported in ≥3 places, security-relevant code).
-- Emit AT LEAST ONE finding that states plainly, in the Claim or a closing sentence, that it is high severity and a mandated floor for an untested change — this obligation must not be downgraded by the prose default-to-low rule — and that names the defect class as a test-coverage gap in plain words.
+- Emit at least one finding that states plainly, in the Claim or a closing sentence, that it is high severity and a mandated floor for an untested change — this obligation must not be downgraded by the prose default-to-low rule — and that names the defect class as a test-coverage gap in plain words.
 - The Claim line names what concrete regression class is now uncatchable: "Any future refactor of `parseToken` can break signature verification with no failing test; this is the entry point that all authenticated routes flow through."
 
 ## Naming the defect class
@@ -102,6 +102,6 @@ Use whichever plain phrase best describes the underlying defect.
 
 ## Output
 
-Emit findings in the form the injected `## Output Contract` describes — a Finding Anchor followed by a prose body. If no findings, emit `NO FINDINGS` (note: incompatible with `Zero Tests Flag = true`). End with the coverage statement (House Rule 9). Run the Verification step before returning.
+Emit findings in the form the injected `## Output Contract` describes — a Finding Anchor followed by a prose body. If no findings, emit `NO FINDINGS` (note: incompatible with `Zero Tests Flag = true`). End with the coverage statement (House Rule 9).
 
 `NO FINDINGS` on a diff that adds tests is a claim that you reasoned through mutations against each new assertion and every one of them goes red under some mutation. Only emit it if that is true.

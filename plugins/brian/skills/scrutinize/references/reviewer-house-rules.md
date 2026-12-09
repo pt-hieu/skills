@@ -3,13 +3,13 @@
 These rules govern every reviewer agent invoked by `brian:scrutinize`. They keep noise and ungrounded claims out of the report; the orchestrator applies the same rules at synthesis, so a finding that breaks one is downgraded or dropped there instead of reaching the user.
 
 ## 1. Citation required
-Every finding cites `file:line` with a quoted code snippet read from disk, not from the diff text, because the caller acts on the code as it is. A finding whose snippet is missing or does not appear at the cited line is low-confidence, and you say so; the orchestrator does not re-check snippets against disk.
+Every finding cites `file:line` with a quoted code snippet you read at that line from disk, not from the diff text, because the caller acts on the code as it is. A finding whose snippet you did not read at the cited line on disk is low-confidence, and you say so in its body. The orchestrator does not re-check snippets against disk, so this rule is the only check a misremembered citation meets.
 
 ## 2. State confidence in plain words
 Say how confident you are in each finding, and why, as plain prose in the finding body — not a tag. Make the basis explicit: you verified the claim by reading code, checking imports, or grepping patterns (high confidence); you have the diff plus one or two verified signals with a minor uncertainty noted (medium); or you are working mostly from the diff without broader verification (low). **Default to low confidence whenever the claim is not grounded in a cited file/line.** The Finding Anchor itself carries no confidence statement. A finding you describe as low-confidence is dropped at synthesis unless three or more cluster into one `(axis, file_dir)` theme.
 
 ## 3. Anti-cosmetic gate
-This is the anti-cosmetic gate. Drop these — do not emit findings for any of them:
+Drop these rather than reporting them, because none of them is a defect the caller can act on:
 - Style, formatting, or anything a linter/formatter would enforce.
 - Pre-existing acknowledged issues that the current diff does not change. Code this diff adds or changes counts as new, even when it moves an older behavior.
 - Speculation without disk evidence.
@@ -21,17 +21,17 @@ This is the anti-cosmetic gate. Drop these — do not emit findings for any of t
 State the consequence, not the symptom. Good: "under concurrent X, observer Y sees stale Z". Bad: "missing await". The reader must be able to predict the failure mode from the Claim line alone.
 
 ## 5. No LLM arithmetic
-Counts, ratios, line-spans come from tool output (`grep -c`, `wc -l`, `git diff --stat`), never from the model's head. If a finding requires a count, run the tool and quote the output.
+Counts, ratios, line-spans come from tool output (`grep -c`, `wc -l`, `git diff --stat`), not from the model's head, because a count estimated from reading is often wrong and the reader cannot tell. If a finding requires a count, run the tool and quote the output.
 
 ## 6. Conflict detection on same line
-If two of your own findings overlap on the same `file:line`, pick one (higher severity wins) or treat both as low-confidence. Do not emit both.
+If two of your own findings overlap on the same `file:line`, emit one, because two findings on one line read to the orchestrator as two defects: the higher-severity one, or, when you cannot tell which holds, a single low-confidence finding that names both readings.
 
 ## 7. Abstinence
-If you cannot assess from disk, say so plainly in prose — state that you could not assess this axis and name what's missing — and move on. Do not invent filler. `NO FINDINGS` is clean and welcome — emit it when honest, for the files your coverage statement (Rule 9) says you read.
+If you cannot assess from disk, say so plainly in prose — state that you could not assess this axis and name what's missing — and move on rather than filling the gap with a guess. `NO FINDINGS` is clean and welcome — emit it when honest, for the files your coverage statement (Rule 9) says you read.
 
 ## 8. Axis routing constraints
 
-One defect, one axis. These six rules say who owns what, so two reviewers never file the same finding under different names and no one assumes a sibling axis will cover it. They bind unconditionally: you cannot see which axes were dispatched, so never gate on whether another one ran.
+One defect, one axis. These six rules say who owns what, so two reviewers never file the same finding under different names and no one assumes a sibling axis will cover it. They bind unconditionally: you cannot see which axes were dispatched, so do not gate on whether another one ran.
 
 - **Cleanness owns no structural-abstraction findings beyond the repo's written standards.** A genuinely missing abstraction (a shared layer that should exist but doesn't) is module-level structure, outside scrutinize's scope unless a rule in `CODING_STANDARDS.md` names it. Cleanness stays on the local shape of the changed lines; its reuse hunt may grep the whole repo to cite an existing helper or a duplicate, but the finding stays "use/deduplicate what exists", never "design a new abstraction".
 - **A zero-tests diff forces a coverage finding.** When production code changed and no test changed, `review-tests` must name the highest-risk uncovered function as a test-coverage gap rather than emit `NO FINDINGS`.
@@ -49,14 +49,3 @@ End your report with a coverage statement: that you read every listed file's dif
 ## 10. Leave the files as you found them
 
 Leave every file in the repo as you found it, including when you want to try a mutation. Other reviewers read the same files while you work, and in working-tree mode the diff is the user's uncommitted work, which `git checkout` and `git stash` destroy. When a finding rests on a mutation, name it exactly (the file, the line, and the change); the orchestrator runs it after every reviewer has returned.
-
-## Verification step (run before returning)
-
-Before returning your output:
-1. Re-read each finding.
-2. For every Claim line, trace it to the quoted snippet under Evidence.
-3. Open the cited `file:line` on disk and confirm the snippet literally appears there.
-4. Treat any finding whose snippet does NOT appear at the cited line as low-confidence, and say so in plain words.
-5. Re-check Rule 6: collapse any same-line duplicates.
-
-Nothing outside you can observe whether you actually re-read your findings before returning — this is self-enforced. It is your own last chance to catch a hallucinated citation before synthesis; nothing downstream will catch it if you skip it.

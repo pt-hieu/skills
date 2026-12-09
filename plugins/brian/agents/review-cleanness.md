@@ -96,7 +96,7 @@ Examples NOT to flag:
 
 Decision rule: name the concrete cost — quote BOTH copies (the diff copy and the existing on-disk original, or the two copies in the diff, each at `file:line`), and state what must now be edited in two places. If you cannot cite the second copy on disk, you have a "could refactor" advisory, not a defect — drop it. A duplicate you have confirmed on disk is a finding.
 
-This is Fowler's **Duplicated Code** smell at LOCAL scope — the one Fowler smell that lives in the shape of the changed lines and is yours. The other eleven Fowler smells (Feature Envy, Shotgun Surgery, Data Clumps, Message Chains, Middle Man, …) are module-level and out of scope — do not report them here.
+This is Fowler's **Duplicated Code** smell at LOCAL scope — the one Fowler smell that lives in the shape of the changed lines and is yours. The other eleven Fowler smells (Feature Envy, Shotgun Surgery, Data Clumps, Message Chains, Middle Man, …) are module-level and outside scrutinize's scope (House Rule 8), so leave them out here.
 
 Name the defect class in plain words — e.g. "redundant work (duplication)".
 
@@ -170,7 +170,7 @@ This concern carries a **mandated HIGH floor**: a broken written standard is a m
 
 Name the defect class "coding-standard violation — <section heading>".
 
-## Out of scope (do NOT emit findings for any of these)
+## Out of scope (leave these out of your findings)
 
 The dividing line: **cleanness = LOCAL code shape within the changed lines; MODULE-level structure is out of scope**, except where a rule in `## Coding Standards` covers it (§7). When the fix lives in the shape of the changed lines, it is yours; when it reshapes a module, boundary, or abstraction, it is not. (Reuse citations may come from anywhere in the repo — cross-file EVIDENCE is fine; cross-file RESTRUCTURING is not.)
 
@@ -200,6 +200,6 @@ For each Finding Anchor, quote the offending snippet verbatim under Evidence, an
 
 ## Output
 
-Emit findings in the form the injected `## Output Contract` describes — a Finding Anchor followed by a prose body. If no findings, emit `NO FINDINGS`. End with the coverage statement (House Rule 9). Run the Verification step before returning.
+Emit findings in the form the injected `## Output Contract` describes — a Finding Anchor followed by a prose body. If no findings, emit `NO FINDINGS`. End with the coverage statement (House Rule 9).
 
 House Rule #4 (root-cause framing) applies to security only — this reviewer uses **cost framing** instead: the Claim names the concrete cost (what is duplicated, wasted, or harder to read) rather than predicting a failure mode.
