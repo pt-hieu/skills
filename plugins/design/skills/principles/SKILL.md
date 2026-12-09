@@ -9,9 +9,9 @@ When a project ships its own design-system skill (component library, brand rules
 
 ## The 9 principles
 
-Every build and review run tests against all nine; violations are recorded by principle number.
+A build follows all nine. A review audits against all nine and names the principle each violation breaks.
 
-1. **Consistency creates trust** — One visual language everywhere: cards, strips, panels, and dialogs share one skeleton, with constant spacing, padding, and font sizes on a strict 8px grid. Differentiate with subtle signals (color labels, column spans, tints), never different anatomy — structural variation reads as "different data".
+1. **Consistency creates trust** — One visual language everywhere: cards, strips, panels, and dialogs share one skeleton, with constant font sizes, and spacing and padding on the design system's spacing scale (8px steps when it has none). Differentiate with subtle signals (color labels, column spans, tints), never different anatomy — structural variation reads as "different data".
 2. **Hierarchy is the product** — Give what matters most visual dominance (size, position, color intensity); high-value items get real estate, low-value items compress. The user should know where to look within 2 seconds without reading anything.
 3. **Show relationships, not just data** — Cross-link items via shared keys (IDs, dates, categories) so clicking one surfaces the connected items; the value is in the connections, not the parallel lists.
 4. **Match interaction model to usage** — Use side panels to preserve context when users scan and click through items; reserve modals for genuine context switches. Fit the mechanic to how people actually work.
@@ -21,10 +21,10 @@ Every build and review run tests against all nine; violations are recorded by pr
 8. **Group by decision entity** — Group by the thing you act on (entity, customer, issue), not the event that generated the data (run, batch, date). N alerts for M entities = M collapsible rows; collapse repeats and surface what the grouping reveals (repeat count, source diversity, "4× this week") as insight.
 9. **Every drill-down needs a CTA** — Every expanded row or section carries at least one primary action (dismiss, act, snooze) scoped to that content, not a generic page-level action. Information without a next step is a dead-end.
 
-## Hard rules
+## Rules
 
 - Differentiate cards via background tint, badge color, or icon color — never a left/top accent stripe (stripes fragment the visual grid).
-- Stick to the defined type scale. If the size you want isn't in it, reach for a different element, not a one-off size.
+- Stick to the defined type scale, because an off-scale size reads as a new level of hierarchy. If the size you want isn't in it, reach for a different element, not a one-off size.
 - Keep live text at full-strength palette color; convey softness with a lighter or darker palette color, not transparency. The one sanctioned reduced-opacity use is whole-container dimming of stale/superseded items (principle 6) — dim the container as a unit, never individual text runs, and keep it above readable contrast.
 
 ## Conventions
@@ -49,14 +49,12 @@ Every build and review run tests against all nine; violations are recorded by pr
 
 ## Auditing an existing UI
 
-When reviewing a UI for visual consistency, run each block below as a checklist pass — do not eyeball:
+When reviewing a UI for visual consistency, cover each area below:
 
-- **The 9 principles** — test the UI against each; record every violation tagged with its principle number.
-- **Hard rules** — scan for accent stripes, off-scale font sizes, and text-opacity softening; record each occurrence with its location.
+- **The 9 principles** — test the UI against each.
+- **Rules** — scan for accent stripes, off-scale font sizes, and text-opacity softening; record each occurrence with its location.
 - **Component states** — confirm every async, empty, and error surface has its state handled.
 - **Conventions** — verify text casing, dates, numbers, and long text against the rules above.
 - **Interaction, motion, and containers** — confirm cues match [references/interaction-patterns.md](references/interaction-patterns.md), container choices match [references/drawer-dialog.md](references/drawer-dialog.md), motion matches [references/motion.md](references/motion.md), and, when the UI ships to phones, touch behavior matches [references/touch.md](references/touch.md).
 
-Before listing a violation, re-read it at its location and confirm it. A deviation the project's own design system documents as a chosen exception is noted as such and kept out of the violation list, since that system wins on conflicts.
-
-The audit is done when every pass above is complete and every confirmed violation is listed with a file/location and the rule it breaks, ordered so the ones that do the most damage to the user come first: a hierarchy failure leads, a casing slip trails.
+The audit is done when every area above is covered and every violation is listed with a file/location and the rule it breaks, ordered so the ones that do the most damage to the user come first: a hierarchy failure leads, a casing slip trails. Every listed violation was seen at its location, not inferred from a pattern elsewhere. A deviation the project's own design system documents as a chosen exception is noted as such and kept out of the list, since that system wins on conflicts.

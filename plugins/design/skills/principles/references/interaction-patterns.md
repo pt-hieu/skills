@@ -2,7 +2,7 @@
 
 ## Every Interactive Element Looks Interactive
 
-Every interactive element must advertise itself; nothing should be discoverable only by accident.
+Every interactive element shows that it is interactive, because a control found only by accident is one most users never find.
 
 - Clickable → cursor change + a visual cue (underline, button style, hover state).
 - Expandable → a visible toggle or chevron.
@@ -11,7 +11,7 @@ Every interactive element must advertise itself; nothing should be discoverable 
 
 ## Critical Operations
 
-Destructive or irreversible actions (delete, exit position, cancel order) must require explicit confirmation before they execute.
+Destructive or irreversible actions (delete, exit position, cancel order) require explicit confirmation before they execute, because nothing catches a slip afterwards.
 
 A reversible action (archive, hide, mark as read) runs at once and offers undo on the affected item itself: the row shows "Archived · Undo" in place. A confirmation dialog in front of every action trains people to click through it, which spends the attention the irreversible ones need.
 
@@ -29,9 +29,9 @@ Dense surfaces deliver value at a glance. Long supplementary text — interpreta
 
 ## Expand / Collapse
 
-- The chevron sits to the LEFT of the title; it rotates 90° on open.
+- The chevron sits to the left of the title, so the toggles in a stack line up whatever the title length; it rotates 90° on open.
 - Expanded content is a seamless extension of its parent — same background, thin divider, indented past the chevron.
-- The title row IS the trigger. No separate "Show / Hide" text.
+- The title row is the trigger, with no separate "Show / Hide" text, because the whole row is a larger target and the chevron already says it expands.
 
 ## Iconography
 

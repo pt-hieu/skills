@@ -6,20 +6,20 @@ The drawer is a parallel reading pane, not a navigation event. The parent list s
 
 **When to use:** The page has a scannable list of entities and the user needs to drill into one while keeping others visible for comparison. The list is the anchor. The drawer is the lens.
 
-**When NOT to use:**
+**When not to use:**
 - Content has no parent list (standalone summaries, page-level banners).
 - Items the system told the user to ignore — a drawer gives too much ceremony to low-priority content.
 - Detail is so heavy it needs its own page (full reports, multi-section analysis with charts).
 
-**Content budget:** Scannable in one glance on open — no scrolling required. Default shows only the verdict, key signals, and the action. Deeper analysis lives behind a toggle as a Tier 3 expansion. **Rule: if the default drawer content requires scrolling, you've put too much in it.** Compress, tier it, or reconsider the container.
+**Content budget:** Scannable in one glance on open — no scrolling required. Default shows only the verdict, key signals, and the action. Deeper analysis lives behind a toggle as a Tier 3 expansion. If the default drawer content requires scrolling, it holds too much: compress it, tier it, or reconsider the container.
 
 **Sizing:**
 - Narrow — simple stat lookups.
 - Medium — structured summaries with scores and short prose.
 - Wide — metrics tables or side-by-side comparisons.
-- **Never wider than 50% of viewport** — the parent list must remain usable.
+- On a desktop-width screen, at most 50% of the viewport, so the parent list stays usable beside it. On mobile the drawer is a bottom sheet (see Transitions).
 
-**Transitions:** Opening compresses main content — never overlays it. Parent list must remain visible. The drawer slides in on `transform`, and the main content takes its narrower width in one re-layout, following the transform rule in [motion.md](motion.md). On mobile, use a bottom sheet with a clear "back to list" gesture, built to [touch.md](touch.md).
+**Transitions:** Opening compresses the main content rather than overlaying it, so the parent list stays visible. The drawer slides in on `transform`, and the main content takes its narrower width in one re-layout, following the transform rule in [motion.md](motion.md). On mobile, use a bottom sheet with a clear "back to list" gesture, built to [touch.md](touch.md).
 
 ---
 
@@ -32,18 +32,18 @@ The dialog is a decision checkpoint. It appears when the user commits to somethi
 - Action needs user-supplied input that doesn't belong inline (price, quantity, notes).
 - Confirming something the system will do on the user's behalf.
 
-**When NOT to use:**
+**When not to use:**
 - Reading or inspecting data — that's a drawer.
 - Low-stakes toggles (filters, view options) — those are inline.
 - Content that benefits from comparison with the parent page — dialog blocks the page, drawer doesn't.
 - User needs to reference the list while filling out the form — use a drawer with a form inside.
 
-**Content budget:** Completable in one action. **Rule: if the dialog requires scrolling, tabs, or multi-step navigation, it's too heavy.** Ideal: context line (what you're acting on) + input fields (what you're deciding) + two buttons (confirm / cancel). Max 3–5 fields. No embedded tables or lists. If the user needs to read extensively before acting → drawer with a CTA. If more than one screen of fields → a dedicated form page.
+**Content budget:** Completable in one action. If the dialog requires scrolling, tabs, or multi-step navigation, it is too heavy. Ideal: context line (what you're acting on) + input fields (what you're deciding) + two buttons (confirm / cancel). At most 3–5 fields, since each extra field delays the one decision the dialog exists for. No embedded tables or lists. If the user needs to read extensively before acting → drawer with a CTA. If more than one screen of fields → a dedicated form page.
 
 **Sizing:**
 - Small — confirmations with no input.
 - Medium — actions with a few fields.
-- **Never full-width** — the dimmed background reminds the user this is a temporary interruption.
+- Not full-width, so the dimmed background stays in view and reminds the user this is a temporary interruption.
 
 ---
 

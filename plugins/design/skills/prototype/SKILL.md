@@ -42,7 +42,7 @@ When the question compares alternatives (side panel or page, grouped by customer
 
 ## Verify
 
-Check in the browser, with the `agent-browser` skill against the host's dev command running in the worktree on a free port. Every failure is fixed before anything reaches the user.
+Check in the browser, with the `agent-browser` skill against the host's dev command running in the worktree on a free port. Every failure the prototype caused is fixed before hand-over. A failure from the host app or the registry that the worktree cannot fix is named in the hand-over with what was tried, since every file the run writes stays in the worktree.
 
 - Every scenario, selected from the switcher, renders its content with no error overlay and no uncaught console error, in every variant.
 - The flow clicks through from its entry to its end.
