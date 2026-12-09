@@ -23,11 +23,10 @@ Ask for each of these in prose, with its reason. Include only the ones the agent
 - **The case against.** The agent states the strongest argument against its own conclusion, at its real weight. Models overweight evidence that supports the conclusion they are forming.
 - **Confidence with its basis.** "High, because all three sources agree" tells the reader something; "fairly confident" does not. Ask for a fixed HIGH/MEDIUM/LOW scale only when code reads it.
 - **Citation.** Each factual claim names the tool or input field it came from, so the reader can check it. A claim the agent cannot trace to a source should be dropped.
-- **A verification pass.** After drafting, the agent rereads each claim, traces it to the input, and removes or flags any claim that does not trace.
 
 ## Scope of one prompt
 
-Give the agent the whole task with its finish line, because a current model that can check its finish line carries long, multi-part work to the end. Split the job only where something outside the model must happen between stages, such as code computing the numbers the next stage interprets. When the work is large and made of independent units (one service, one file, one vendor each), give each unit to its own subagent, and have the orchestrator check each subagent's evidence before accepting its result.
+Give the agent the whole task with its finish line, because a current model that can check its finish line carries long, multi-part work to the end. Split the job only where something outside the model must happen between stages, such as code computing the numbers the next stage interprets. When the work is large and made of independent units (one service, one file, one vendor each), subagents are worthwhile because each unit gets a clean context: say so, name the model and any cap, let the agent choose the split, and have the orchestrator check each subagent's evidence before accepting its result.
 
 ## Asking for the output
 

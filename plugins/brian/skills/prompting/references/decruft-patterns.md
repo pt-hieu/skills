@@ -14,12 +14,13 @@ Older, less steerable models needed forcefulness; current models are highly resp
 | `IMPORTANT: NEVER do X` (several per prompt) | State the one or two real constraints plainly, with the reason |
 | `If in doubt, use [tool]` / `Default to [tool]` | Delete, or: `Use [tool] when it would improve X` |
 | `Be thorough. Do not be lazy. Do not stop early.` | Delete — current models are proactive by default |
+| `Double-check your work` / `Be extra careful` / `Verify again before finishing` | Delete; keep one completion check on the finished work, against criteria the model can observe |
 | `Try to include a summary if possible` (when it is required) | `Include a summary.` |
 | `You have a tendency to over-X, so...` / `Don't be too verbose` | State the desired behaviour: `Keep responses to the length the question needs.` |
 
 When several instructions are each marked critical, the markers stop carrying information, and the prompt's register becomes the output's register: an anxious prompt produces a cautious, hedging model. Emphasis is not banned; it is a tested, scoped fix for one demonstrably underweighted instruction, not a default register.
 
-Signals: density of `MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT` in caps; `!!`; emphasis with no adjacent "because"; `try to|if possible|ideally` attached to actual requirements; `you (tend to|often|sometimes)` trait claims; `don't be too [adjective]`.
+Signals: density of `MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT` in caps; `!!`; emphasis with no adjacent "because"; `try to|if possible|ideally` attached to actual requirements; `you (tend to|often|sometimes)` trait claims; `double-check|extra careful|verify again`; `don't be too [adjective]`.
 
 ### 1b. Scaffolds replaced by API features — replace, don't rewrite
 
@@ -48,9 +49,10 @@ Signals: `think step by step|take a deep breath`; `<scratchpad>|<thinking>` in i
 | Bullet walls and heavy formatting for behavioural guidance | Bullets flatten priority and sever rules from reasons, and prompt format bleeds into output format | Structure for reference data; prose for behaviour, carrying the "because" |
 | Padding: generic virtues ("be accurate, thorough, clear"), repetition as reinforcement, kitchen-sink edge cases, limits with escape hatches | The model treats everything as actionable; asides get applied where they do not fit; duplicated rules cost reconciliation effort and inflate adaptive-thinking spend | Say it once, in the right place; cover the hard judgement calls instead of the easy parts |
 | Grader and eval vocabulary ("you will be graded on...", "hidden tests") | Describes the scoring apparatus instead of the requirement and pushes effort toward being-watched | State every requirement the grader checks; never describe the grader |
+| A review or evaluator stage after every step or tool call | Each stage re-checks work the final check covers, costs a round trip, and interrupts a plan the model would carry through | One check on the finished work against the completion criteria; keep a mid-run gate only before a destructive or irreversible action |
 | Strategy coaching next to task rules ("it's usually best to...") | The author's heuristics are wrong in some situations and the model's plan is usually better | If removing the sentence would not change what is legal or how success is measured, it is strategy — delete it |
 
-Signals: `STEP \d` / numbered imperatives for non-fragile work; runs of 3+ `Do not|Never|Avoid` lines; `do not hallucinate` (re-test; removal here is low confidence, not a documented harm); single embedded gold outputs; near-duplicate sentences across sections; `Remember,|Again,|As stated above`; `grade|graded|rubric|hidden test`.
+Signals: `STEP \d` / numbered imperatives for non-fragile work; runs of 3+ `Do not|Never|Avoid` lines; `do not hallucinate` (re-test; removal here is low confidence, not a documented harm); single embedded gold outputs; near-duplicate sentences across sections; `Remember,|Again,|As stated above`; `grade|graded|rubric|hidden test`; `review (after|each) (step|tool call)`.
 
 ### 1d. Fossils — text that outlived its model
 
@@ -99,13 +101,13 @@ The rubric here is precision and contract accuracy, not brevity. This is where a
 | Pattern | Direction | Fix |
 | --- | --- | --- |
 | Vague one-liners; parameters without descriptions; no when-not-to-use | Under-described — add | 3–4+ sentences minimum; the description must precisely match actual behaviour (a contract/behaviour mismatch sends the model down paths no prompt text can fix) |
-| `CRITICAL: You MUST use this tool when...` | Over-steered — dial back | Plain `Use this tool when...`; triggering boosters written against under-triggering models now cause over-triggering |
+| `CRITICAL: You MUST use this tool when...` | Over-steered — dial back | Plain `Use this tool when...`; triggering boosters written against under-triggering models now cause over-triggering; keep one only under the trigger-text rule below |
 | Worked examples, fake dialogue turns, embedded protocols (numbered workflows, HEREDOCs) in the description, in any quantity | Misplaced — move | Examples constrain the exploration space and cost tokens on every request; move teaching material to skills or progressive disclosure; make parameters expressive (well-named enums carry intent) |
 | Scolding cross-references (`ALWAYS use X, NEVER use Y for this`) and behaviour-smuggling ("after showing results, always recommend...") | Misplaced — move or delete | A description is a contract about functionality, not a channel for conversational instructions; put a preference for tool X in X's description, not in its rivals |
 | Tool names in the system prompt; prose lists that shadow the real tool list | Duplicated — delete | The system prompt should not name tools, so enabling or disabling one never leaves a dangling reference. Do not expose tools that are invalid in the current configuration |
 | Near-duplicate overlapping tools; bloated response payloads; 30+ always-loaded tools | Structural | Fewer, clearly bounded tools with explicit boundaries in both descriptions; high-signal responses; past a few dozen tools use tool search or deferred loading |
 
-One deliberate split: trigger text is not behavioural text. Text whose job is routing — a skill's frontmatter description, a trigger block — may legitimately carry calibrated urgency, because skills currently under-trigger. Text whose job is behaviour should explain rather than shout. These look identical to a grep, so classify by function before editing.
+One deliberate split: trigger text is not behavioural text. Text whose job is routing — a skill's frontmatter description, a trigger block — keeps calibrated urgency only where a trigger eval or observed misses show the skill under-triggers; without that evidence the booster row above applies. Text whose job is behaviour should explain rather than shout. These look identical to a grep, so classify by function before editing.
 
 Signals: descriptions under ~3 sentences (add); `MUST|ALWAYS|NEVER` steering behaviour inside descriptions (dial back); fake dialogue or worked examples in descriptions (move); tool names in system-prompt prose (delete).
 
@@ -115,8 +117,9 @@ These surface next to prompt cruft; fix or report them even though they are not 
 
 - **API fossils**: parameters and headers that error or are deprecated on the target model. See *Target-model facts*.
 - **Cache-hostile ordering**: timestamps, UUIDs, per-user content interpolated above stable content. Grep the prompt assembly for `datetime|Date\(|uuid|user_id|session_id` above the stable system text; move volatile content to the end or into the user turn.
-- **Budget countdowns rendered into context**: surfacing remaining-token counts to the model can cause premature wrap-up. Remove where possible.
+- **Hidden or undersized limits**: show the model the real time, token, and round limits it should plan around, so it sizes the work to fit. Where a visible countdown leads to early wrap-up, the limit is too small for the task: raise it rather than hiding it. A limit sized for an older model (a token budget, a turn or round cap, a timeout) gets resized to what the target model needs for the task. Keep a hard cap as a backstop either way.
 - **An LLM executor for a deterministic plan**: in every pipeline, batch job, or agent loop, count the model-call sites and ask of each whether its inputs fully determine its output. Routing, tallying, normalising, filtering, and formatting go back into plain code; keep exactly one model call where the work is genuinely adaptive (classifying the ambiguous remainder, writing the judgement summary). Zero model calls is an over-fix when a judgement step exists — name the one call that stays.
+- **Mandated delegation and fixed sub-agent roles**: "always dispatch a subagent for X" or a fixed roster of specialists the orchestrator must route through. Current models judge when a clean context pays for itself. Offer the sub-agent, say when it is worthwhile (independent units, each needing a clean context), name the model and any cap, and let the agent choose.
 - **Redundant specialist sub-agents**: two agents doing the same task with the same tools and near-duplicate prompts, differing only in a filter or a payload field, are one agent that should take the distinction as input. The fix is a roster edit — delete the redundant definition and fold its one real difference into the survivor's prompt or payload.
 - **No token accounting**: without per-surface cost visibility, every other issue here is invisible. If the project has none, say so in the report as the prerequisite for measuring any cleanup.
 

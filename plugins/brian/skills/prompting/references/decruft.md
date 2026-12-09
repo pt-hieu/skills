@@ -88,7 +88,7 @@ These stay even when a grep matches:
 - **Exact scripts for fragile operations.** Where exactly one sequence is safe (destructive commands, auth flows, compliance steps), low-freedom prescriptive text is correct.
 - **Tool contract detail**, which often needs to grow: parameter semantics, limits, failure modes, what the tool does not return. Remove steering and examples from descriptions, not contract.
 - **Prohibitions against failures that still reproduce** on the target model in this context. Pattern-matching "prohibition" is not a reason.
-- **Trigger and routing text** (a skill's frontmatter description, a trigger block) may carry calibrated urgency because skills under-trigger. Flag shouting in bodies, not in triggers.
+- **Trigger and routing text** (a skill's frontmatter description, a trigger block) keeps its urgency only where a trigger eval or observed misses show the skill under-triggers; without that evidence, dial it back like any booster. Classify by function: shouting in a body is behaviour text, judged by the pressure rules.
 - **Format-pinning examples** on genuinely format-sensitive outputs, labelled illustrative.
 - **Working redundancy.** The same contract in two files, or content you would merely organise differently, is a refactoring preference, not cruft. Consolidate only when the duplicates disagree.
 - **A one-line role statement.** Flag identity text only when it is the sole context the prompt gives.

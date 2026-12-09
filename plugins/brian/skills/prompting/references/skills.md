@@ -32,7 +32,7 @@ Inline what every run needs and move to a reference file what only some runs rea
 Each split has a cost, so split only when the cut pays for it:
 
 - **By trigger**: split off a model-invoked skill when a distinct leading word should trigger it, or when another skill needs to reach it.
-- **By unit of work**: when the result covers many independent units (every service in an audit, every module in a migration), dispatch one subagent per unit so each works with a clean context.
+- **By unit of work**: when the result covers many independent units (every service in an audit, every module in a migration), subagents are worthwhile because each unit gets a clean context. Say so, name the model and any cap, and let the agent choose the split.
 - **By sequence**: split a skill when seeing a later part of the result tempts the agent to rush an earlier part. Hiding it only works across a real context boundary, meaning a hand-off to the user or a subagent dispatch. An inline skill call hides nothing.
 
 ## Handoffs
@@ -55,12 +55,15 @@ Every line in `SKILL.md` is read on every run, and every reference file costs a 
 ## Diagnosing a misbehaving skill
 
 - **Stops to ask when it could continue**: the skill does not say when to keep going. State the stop conditions (see "Say when to stop" in `SKILL.md`).
-- **Stops early**: first make the verification check sharper. Only if it cannot be made sharper and you see the rush happen, split to hide the later part, across a real context boundary.
+- **Stops early**: first make the verification check sharper, and name the kinds of stop to avoid (pausing for a progress check, handing back part of the result), keeping any approvals the run requires. Only if it cannot be made sharper and you see the rush happen, split to hide the later part, across a real context boundary.
 - **Repetition**: the same meaning in several places. Keep it in one place and point to it from the others.
 - **Stale layers**: lines added over time that no longer apply, because adding feels safe and removing feels risky. Delete them, and check every line against what the skill does now whenever you edit it.
 - **Scripted steps**: a numbered procedure the agent follows even when the run has left the usual path. Replace it with the result each step was for and the check that shows it.
 - **Sprawl**: too long even though every line is current and unique. Move rarely needed content into reference files and split by trigger or sequence.
-- **No-op**: a line the model would follow anyway. Delete it. If it is a weak leading word (_be thorough_), replace it with a stronger one (_relentless_).
+- **No-op**: a line the model would follow anyway, including an intensity word (_be thorough_). Delete it. If work then comes back shallow, see the next entry.
+- **Shallow work**: raise `effort` in the frontmatter or the dispatch, or pin a stronger model, before adding instructions; otherwise sharpen the finish line. A line asking for more depth does not change how much the model thinks.
+- **Re-check rituals**: a re-check or mid-run review stage that repeats what the final verification covers. Delete it, so the finished work is checked once, against the result.
+- **Mandated delegation**: the skill requires subagents or fixes their roles. Say when a subagent is worthwhile, name the model and any cap, and let the agent choose.
 
 ---
 
