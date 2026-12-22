@@ -46,6 +46,7 @@ I build a lot of LLM agents and skills, and all of them run on prose a model rea
 | `commit` | Commit the working tree in one commit per concern, with gitmoji conventional-commit messages. |
 | `dev-server` | Inside a Rex terminal, run a long-running process in a minimized floating layer and show the page it serves in a `terminal-browser` split beside the conversation, or in a Chrome window when the page is graphically heavy. From his Windows PC, the page is also reachable over Tailscale. |
 | `diagnose` | Root-cause debugging, proven by a reproduction. |
+| `pr` | Write a pull request description that shows the change, the evidence that it works, and what merging puts at risk. |
 | `prompting` | Write the prose LLMs read (agent prompts, skills, subagent instructions, and handoffs), and remove instructions written for older models from an existing prompt surface, leaving the edits in the working tree. |
 | `scrutinize` | Review local code changes against Brian's house rules for cleanness (comments, reuse), security, tests, and the repo's own `CODING_STANDARDS.md`. |
 | `setup-coding-standard` | Write or update a repo's `CODING_STANDARDS.md` from a catalog of standards, picking the sections that fit the stack; write a `CODE_MAP.md` that guides an agent to the right files; list the generated files in `.ignore` so a search skips them; cut `CLAUDE.md` down to pointers at those files; and start a `DESIGN-LANGUAGE.md` in a personal project with a UI. |
@@ -85,6 +86,7 @@ plugins/
       commit/
       dev-server/
       diagnose/
+      pr/
       prompting/
       scrutinize/
       setup-coding-standard/
@@ -110,6 +112,7 @@ plugins/
 
 Several skills and agents distil other people's skills:
 
+- `pr` is distilled from Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) (MIT License), whose Summary section draws on Dex Horthy's `show-me`.
 - `show-me` is distilled from [humanlayer/skills](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md)' `show-me`.
 - `architectural-reviewer` takes its Module Depth dimension and its Fowler smell baseline from [Matt Pocock's skills](https://github.com/mattpocock/skills), and `review-cleanness` takes the baseline's Duplicated Code smell.
 - `break-ui` is distilled from Emil Kowalski's [`break-ui`](https://github.com/emilkowalski/skills/tree/main/skills/break-ui) (MIT License).
