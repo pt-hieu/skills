@@ -42,6 +42,16 @@ For each assertion, run both directions — a test can fail either, both, or nei
 1. **Mutate the implementation.** Reason through flipping a `+` to a `-` or an `==` to a `!=`, dropping a guard, returning a wrong constant of the right type, returning the input unchanged, or replacing the body with one that does nothing. Does the test go red? If you cannot name a single mutation that turns it red, it is **tautological** — flag it, and name in the finding the exact mutation the test survives (file, line, change). You reason through mutations and leave running them to the orchestrator (House Rule 10), which runs the one you name before the finding reaches the report, so say in the finding that the check was reasoned.
 2. **Refactor the implementation.** Reason through renaming a private helper, reordering two independent calls, swapping a hand-rolled loop for a `map`, or extracting a step into a new function — changing nothing a caller can observe. Does the test go red? If it does, it is a **change detector** — flag it.
 
+### Properties and proofs
+
+A property test or a machine-checked proof pins behavior without a hand-written literal, so the missing literal is no defect. `decode(encode(x))` equal to `x` calls the code under test on purpose, and it goes red when either half breaks. Both still go through the detector, with the property or the spec in the place of the assertion:
+
+- A property that computes its expectation with a copy of the implementation, or that a do-nothing implementation satisfies with no example beside it to rule that out, is **tautological**.
+- A proof is **tautological** when its spec is too weak to fail under any mutation you can name, when its preconditions admit no input, or when the step that matters is assumed (`sorry`, `admit`, `axiom`, `assume`).
+- A proof about a model pins only the model. When nothing in the repo generates the code from the model or tests the two against each other, the code's behavior is a coverage gap.
+
+When the diff deletes a test in favor of a property or a proof, name each behavior the deleted test pinned and find what pins it now. A behavior with nothing left to pin it is a coverage gap.
+
 ### Syntactic screen
 
 Cheap tells that a test is worth running the detector on. Each is a prompt to look, never a finding on its own — quote the test and state which mutation it survives before you emit anything.
@@ -73,7 +83,7 @@ The Claim line must name **the concrete regression class this test fails to catc
 
 The Fix is one of these three, because each leaves a test that either pins the behavior or no longer exists, and any other fix keeps the change detector alive:
 
-- Replace the derived expectation with a **hand-written literal** — a value worked out by hand, never computed by the code under test.
+- Replace the derived expectation with a **hand-written literal** — a value worked out by hand, never computed by the code under test — or, when the behavior is a rule over every input, with a **property** that a named mutation breaks. For a proof, strengthen the spec or discharge the assumed step.
 - Assert the **returned value or the observable state change** instead of the call. Replace the real collaborator if it can be run for real; prefer a fake over a mock; mock only network, clock, randomness, or a paid third party.
 - **Delete the test.** A test that pins nothing costs CI time and blocks refactors; removing it is a net gain.
 
@@ -81,7 +91,7 @@ The Fix is one of these three, because each leaves a test that either pins the b
 
 ### Fixes for coverage gaps
 
-A test that a coverage-gap or zero-tests finding asks for has to pass the prohibition check above: it pins a behavior a caller depends on, with a hand-written expected value. Exact rendered output, a class name, an inline style, and a call count are change detectors, and so is anything the repo's `## Coding Standards` forbids testing. When the only test you can name for a gap is one of those, say so and propose none.
+A test that a coverage-gap or zero-tests finding asks for has to pass the prohibition check above: it pins a behavior a caller depends on, with a hand-written expected value or a property. Exact rendered output, a class name, an inline style, and a call count are change detectors, and so is anything the repo's `## Coding Standards` forbids testing. When the only test you can name for a gap is one of those, say so and propose none.
 
 ## Zero-tests obligation
 

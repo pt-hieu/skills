@@ -71,7 +71,7 @@ The same agent makes and rates each call, so a high-blast-radius assumption rate
 - **Critical file paths** — every file that will change, absolute paths.
 - **Reused utilities** — existing functions, helpers, or patterns this builds on, each with its path.
 - **Skills to use** — one bullet per skill as `skill-name — when to invoke it and what it contributes`, including `brian:commit`, or a plain statement that the scan found none.
-- **Test plan** — the named tests, in salience order, each named by the imperative phrase it will be given. For a bug, at least one test whose stated purpose pins the diagnosed root cause and not a nearby symptom.
+- **Test plan** — the named tests, in salience order, each named by the imperative phrase it will be given. A rule that holds for every input is planned as a property test with an example beside it. A proof is planned only where the repo already runs a prover; elsewhere, logic that deserves one goes in the register as a follow-up, because a new proof toolchain is Brian's decision. For a bug, at least one test whose stated purpose pins the diagnosed root cause and not a nearby symptom.
 - **Verification** — commands and named test runs, each test quoted by its identifier in backticks.
 
 **The design review.** Both reviewers are launched in one message, for one round, on the design as a plan, since no diff exists yet. Each prompt needs every section below, or the reviewer stalls asking for the missing one:
