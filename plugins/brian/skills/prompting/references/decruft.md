@@ -8,7 +8,7 @@ Decruft removes instructions that were written for an older model and now degrad
 
 - **Edit in place.** Apply every high- and medium-confidence finding directly to the file, without pausing for confirmation. The closing report is the record of what changed.
 - **Never commit.** Do not run `git commit`, `git add`, or `git stash`. Leave every edit unstaged in the working tree so the user reviews it with `git diff` on their own schedule.
-- **Low confidence is report-only.** Idiom-dating with no documented pattern behind it, and anything outside scope, goes in the final report and is not edited.
+- **Low confidence is report-only.** Idiom-dating with no documented pattern behind it, anything outside scope, and any case a pattern row says to report goes in the final report and is not edited.
 - **Rewrite before deleting.** When an instruction has a live purpose, re-express it plainly (a shouted `NEVER delete without checking` becomes `Look before you delete`). Bare deletion is for lines with no live purpose.
 - **A removal is complete only when its references go too.** Grep the project for the removed text, symbol, and any retired model ID before finishing: tests asserting the old behaviour, helper functions that only served the old mechanism, docs, READMEs, and rule files. A prompt fixed while its smoke test still asserts the old shape is a broken app.
 
@@ -20,7 +20,7 @@ Each part below ends in the check that shows it is done. Order the work as the r
 
 Resolve both from the request and the repository, never by asking. Scope is whatever the request names (file, directory, list). With no name, scope is the working directory's whole prompt surface as found by the inventory.
 
-Target model resolves in this order: the model the request names; else the destination of a migration the repository documents (vendor notes, TODOs); else the newest model the repository's code or docs point at; else Opus 5.5, the model this skill writes for. State both assumptions at the top of the final report so the user can re-run narrower.
+Target model resolves in this order: the model the request names; else the destination of a migration the repository documents (vendor notes, TODOs); else the newest model the repository's code or docs point at; else Opus 5.6, the model this skill writes for. State both assumptions at the top of the final report so the user can re-run narrower.
 
 Done when: scope and target model are written down and every later judgement is relative to that model.
 
@@ -88,6 +88,8 @@ These stay even when a grep matches:
 - **Exact scripts for fragile operations.** Where exactly one sequence is safe (destructive commands, auth flows, compliance steps), low-freedom prescriptive text is correct.
 - **Tool contract detail**, which often needs to grow: parameter semantics, limits, failure modes, what the tool does not return. Remove steering and examples from descriptions, not contract.
 - **Prohibitions against failures that still reproduce** on the target model in this context. Pattern-matching "prohibition" is not a reason.
+- **Safety checks.** A security audit, or a classifier or reviewer that enforces a safety or permission policy, is a control and not a verification ritual. Report a concern about one without editing it.
+- **A line naming what to try before reporting failure** ("run it and read the error first"). A line that only urges effort ("do not give up") is still a booster.
 - **Trigger and routing text** (a skill's frontmatter description, a trigger block) keeps its urgency only where a trigger eval or observed misses show the skill under-triggers; without that evidence, dial it back like any booster. Classify by function: shouting in a body is behaviour text, judged by the pressure rules.
 - **Format-pinning examples** on genuinely format-sensitive outputs, labelled illustrative.
 - **Working redundancy.** The same contract in two files, or content you would merely organise differently, is a refactoring preference, not cruft. Consolidate only when the duplicates disagree.

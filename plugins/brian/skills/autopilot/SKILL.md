@@ -46,7 +46,7 @@ No human reviews anything before the code is written, so each piece below exists
 | Code findings | up to three `Explore` subagents | `sonnet` |
 | Root cause, for a bug | `brian:diagnose`, inline via the `Skill` tool | — |
 | Prior intent, when escalated | `brian:code-historian` | `sonnet` |
-| Design | one `general-purpose` agent, high effort | `opus` |
+| Design | you, or one `general-purpose` agent when you run on a model below Opus | `opus` |
 | Design review | `brian:architectural-reviewer` and `brian:root-cause-reviewer` | `opus` |
 | Implementation | you, or one subagent per independent unit | `sonnet` |
 | Self-review | `brian:scrutinize`, via the `Skill` tool | its own |
@@ -63,7 +63,7 @@ The same agent makes and rates each call, so a high-blast-radius assumption rate
 
 **The skill scan.** One line per skill, `skill-name: relevant? (yes/no — one-sentence reason)`, for every skill in the available-skills list and every project skill under `.claude/skills/` and `<git-root>/plugins/*/skills/`, with each relevant skill invoked before the design. It is written down even when nothing applies, because an unwritten scan cannot be told from a skipped one.
 
-**The design.** It comes from the opus agent, given the findings, the prior-intent note, the register, the requirement and its constraints, and the skill scan, and asked to enumerate every file that changes and to state, per file, how it stays consistent with the others. The cross-file check has to live in the design because nobody reviews it before code. Nothing downstream can tell the agent's return from your own improvisation standing in for it, so ask honestly which one you hold. Its content is kept and organised into:
+**The design.** You write it, because you already hold the findings, the prior-intent note, the register, the requirement and its constraints, and the skill scan; the two reviewers supply the independent view. When you run on a model below Opus, one `opus` agent writes it instead, given all of those. The design enumerates every file that changes and states, per file, how it stays consistent with the others. The cross-file check has to live in the design because no human reviews it before code. It is written down before the review, organised into:
 
 - **Context** — the requirement in concrete terms, where it came from, why it is being made, and at least one inlined code finding. Where an assumption resolved scope, filename, or approach, Context states the resolved version and reads as if that scope was always the scope. For a bug it includes the root cause and defect class.
 - **Assumptions** — the register.
@@ -77,7 +77,7 @@ The same agent makes and rates each call, so a high-blast-radius assumption rate
 **The design review.** Both reviewers are launched in one message, for one round, on the design as a plan, since no diff exists yet. Each prompt needs every section below, or the reviewer stalls asking for the missing one:
 
 - `## Output Contract` — every finding starts with `Finding Anchor: defect_class=<plain-words defect-class phrase>; file=<repo-relative-path>; line=<N | N-M | "cross">; summary=<one-sentence canonical issue>`. The defect class is named in plain words, each finding states its confidence and basis in prose, and a dimension that cannot be assessed is reported as `INSUFFICIENT CONTEXT — [...]`.
-- `## Context` — the design's Recommended approach and Assumptions, inline.
+- `## Context` — the design's Context, Assumptions, Recommended approach, and Test plan, inline. For a bug, the root cause and the test that pins it are what the root-cause reviewer judges, so both have to be in the prompt. State that this is a plan and no diff exists yet, and whether it fixes a bug.
 - `## Affected Files` — the design's Critical file paths, repo-relative. The architectural reviewer anchors its historical-coherence check on them.
 - `## Prior intent` — the prior-intent note, stating which files were inspected and where its account came from, and covering the Critical file paths. Tell both reviewers that prior intent is supplied inline and they are not to spawn their own historian.
 - `## Project Domain Knowledge` — the project-specific rules the skill scan surfaced for the touched area, or a plain statement that none applied. Tell both reviewers that a stated absence is a complete answer.
@@ -102,7 +102,7 @@ The run is long enough to be compacted, so once the tree is known to be clean, r
 - Findings and the prior-intent note are written down.
 - Every approach-level unknown has a register entry with rationale, confidence, blast radius, and disconfirming check, and none is low confidence with high blast radius.
 - The skill scan is written, and every skill marked relevant was invoked.
-- The design came back from the opus agent and states per-file consistency; its Context names the source and the resolved scope and inlines a finding; its Test plan names the tests, with a root-cause test for a bug.
+- The design was written down before the review and states per-file consistency; its Context names the source and the resolved scope and inlines a finding; its Test plan names the tests, with a root-cause test for a bug.
 - One review round ran with both reviewers, neither stalled on a missing section, and every high- and medium-severity finding is fixed, rebutted with a citation, or in the register.
 - The first edit was made on a non-default branch.
 - Every Test-plan item has an implemented test, and the Verification commands and named tests pass.

@@ -176,7 +176,7 @@ The dividing line: **cleanness = LOCAL code shape within the changed lines; MODU
 
 - Truncated identifiers (`sltObjs`, `bizUsr`) → naming consistency, module-level; drop.
 - Dead code, unused exports → module-level; drop.
-- Unreachable branches → correctness concern; drop.
+- Unreachable branches in code the diff leaves untouched → correctness concern; drop. A dead branch the diff adds is Simplification (§4).
 - Formatting, whitespace, import ordering → anti-cosmetic gate from House Rules. Note the boundary: *where* a comment sits is formatting and not yours; *whether it says anything* is §1 and is yours.
 - Naming style (camelCase vs snake_case, etc.) → module-level consistency; drop.
 - Shallow wrappers, 1:1-forwarding hops, boundary leakage, a genuinely missing structural abstraction → module-level; drop.

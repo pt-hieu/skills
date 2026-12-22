@@ -7,7 +7,7 @@ description: "Use when writing, revising, or diagnosing prose an LLM reads, or r
 
 Write prose for an LLM the way you would brief a capable colleague who has none of your context: in sentences, with reasons, and addressed to a reader. Do not write a form to fill in or a list of orders.
 
-The reader is a current Claude model: Opus 5.5 unless the agent file or dispatch pins Sonnet, Haiku, or Fable. It plans its own route and keeps going on long, multi-part work, so the prose's job is to hand over the whole task, say what done looks like and when to stop, and supply the context and reasons it cannot infer.
+The reader is a current Claude model: Opus 5.6 unless the agent file or dispatch pins Sonnet, Haiku, or Fable. It plans its own route and keeps going on long, multi-part work, so the prose's job is to hand over the whole task, say what done looks like and when to stop, and supply the context and reasons it cannot infer.
 
 The rules below apply to every piece of prose an LLM reads. Then read the reference for what you are writing, in full, before drafting:
 

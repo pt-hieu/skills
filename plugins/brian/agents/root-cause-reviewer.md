@@ -71,9 +71,12 @@ Report where on the full chain the fix (proposed or actual) lands.
 
 ## Reproduction gate
 
-A high-severity root-cause Finding Anchor needs either a passing investigation-mode reproduction or a regression test in the diff that exercises the named root cause; without one the finding is a hypothesis, and its confidence is low.
+The gate applies to bug fixes. A plan or diff that fixes no bug has no failure to reproduce, so say that the gate does not apply and review the rest.
+
+A high-severity root-cause Finding Anchor needs an investigation-mode reproduction, a regression test in the diff that exercises the named root cause, or, for a plan, a causal chain you traced through the code on disk; without one the finding is a hypothesis, and its confidence is low.
 
 - **Review (the default for this agent)**: the diff must contain a regression test that exercises the named root cause and would have failed before the fix. The test must reach the cause, not just the symptom (see Test coverage below). If no such test exists, raise it as a high-severity test-coverage Finding Anchor.
+- **Plan**, when the orchestrator hands you a plan and no diff exists yet: the plan's test list must name a regression test that exercises the named root cause and would fail on today's code. Judge the test by what the plan says it pins. If no planned test reaches the cause, raise it as a high-severity test-coverage Finding Anchor.
 - **Investigation**, when the orchestrator authorizes execution and a Bash-runnable test harness is available: write or identify a test that targets the smallest unit that exhibits the failure, fails today *because of* the hypothesized root cause, and passes when (and only when) the root cause is removed. Run it, and cite `path::test name — failing assertion / error`.
 - **Unable to reproduce**, when reproduction is genuinely infeasible (flaky concurrency, prod-only data, missing infra): output `UNABLE TO REPRODUCE — [why; what would be needed]`. Confidence is capped at low.
 
@@ -122,7 +125,7 @@ For every finding, also say what the current approach does well systematically �
 
 State each finding's confidence and its basis in plain words:
 
-- **High confidence**: the Reproduction gate is satisfied (review-mode regression test in the diff that exercises the named root cause, OR investigation-mode failing test that flips on root-cause removal) AND verified by reading code, grepping sibling patterns, or tracing the causal chain through actual files.
+- **High confidence**: the Reproduction gate is satisfied (review-mode regression test in the diff that exercises the named root cause, OR investigation-mode failing test that flips on root-cause removal, OR, for a plan, a planned regression test that reaches the named root cause) AND verified by reading code, grepping sibling patterns, or tracing the causal chain through actual files.
 - **Medium confidence**: based on diff/context plus one or two verified signals, with one minor uncertainty named.
 - **Low confidence**: `UNABLE TO REPRODUCE` is in effect, OR the finding is based primarily on the diff without broader verification — downgrade severity automatically.
 
@@ -158,7 +161,7 @@ Then render the finding body as prose covering, in plain words:
 - **The issue** — what's wrong, stated with your confidence and its basis.
 - **The causal chain** — symptom → ... → root cause (the full chain down to bedrock, not a one-line summary).
 - **The defect class** — the plain-words pattern phrase plus its abstract description.
-- **Reproduction** — `path::test name — exercises [which link in the chain]` (review-mode regression test from the diff), or `path::test name — fails with [error]; passes when [root cause removed]` (investigation mode), or `UNABLE TO REPRODUCE — [reason; what would be needed]`.
+- **Reproduction** — `path::test name — exercises [which link in the chain]` (review-mode regression test from the diff), or `planned: test name — would exercise [which link in the chain]` (plan mode), or `path::test name — fails with [error]; passes when [root cause removed]` (investigation mode), or `UNABLE TO REPRODUCE — [reason; what would be needed]`.
 - **Evidence** — file:line references, grep results, or code snippets.
 - **What it does well** — the systematic benefit this fix provides (Pro/Con Balance).
 - **Suggestion** — how to fix it at a deeper level, at the locations it lands, concrete enough that the caller can act on it without further design work. In review mode, show the fix as a code snippet or diff. In plan mode, where the plan carries no code, name the files, components, and behavior that change. Either way, an abstract direction such as "add a layer" is not a suggestion, because the caller cannot tell what to do.
