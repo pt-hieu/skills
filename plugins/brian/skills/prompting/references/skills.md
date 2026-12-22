@@ -21,7 +21,7 @@ Place each piece of content according to how soon the agent needs it, and push i
 3. **Reference in `SKILL.md`**: what the agent cannot infer and every run needs: constraints that hold throughout, the agents, models, and scripts to use, when to stop and ask, and any format that something parses.
 4. **Reference files**: material only some runs need, loaded when a pointer in `SKILL.md` sends the agent there.
 
-A skill has no numbered steps. When one thing must exist before another, state the dependency as a property of the result, with its reason ("the test design is written against the approach as the review left it, because an earlier one is orphaned by the review's revisions"). The agent then orders the work itself, and reorders it correctly when a run goes off the usual path.
+A skill has no numbered steps, personas, or catalogs of techniques the model would pick anyway. When one thing must exist before another, state the dependency as a property of the result, with its reason ("the test design is written against the approach as the review left it, because an earlier one is orphaned by the review's revisions"). The agent then orders the work itself, and reorders it correctly when a run goes off the usual path.
 
 A skill that runs long keeps its verification checks as tasks or in a file ("register each check as a task and complete it only when its evidence exists"). Long runs get their context summarised, and a list held only in the conversation is lost with it.
 
