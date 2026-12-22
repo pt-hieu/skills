@@ -2,7 +2,7 @@
 name: review-security
 description: Security reviewer
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 color: yellow
 ---
 

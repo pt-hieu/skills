@@ -29,7 +29,7 @@ The leading word is **coverage**: a review counts for the files its reviewers re
 | `security` | `brian:review-security` | no | the snapshot script's `security trigger` line is not `none` |
 | `tests` | `brian:review-tests` | no | any production or test file changed, and on a zero-tests diff a home for tests exists ("Axes and groups") |
 
-Every reviewer runs on `sonnet`.
+Each reviewer runs on the model its agent file pins. The dispatch passes no `model`, because that would override the pin.
 
 ---
 
@@ -102,7 +102,7 @@ A reviewer reads every line of every file it is given (House Rule 9), so a large
 
 ## Reviewers
 
-One Agent call per (axis, group), all sent in a single message: `subagent_type` from the registry, `model: sonnet`, `run_in_background: true`. The report waits for every completion notification.
+One Agent call per (axis, group), all sent in a single message: `subagent_type` from the registry, `run_in_background: true`. The report waits for every completion notification.
 
 **The suite outcome.** A red test is a fact, and it reaches every reviewer before any of them argues a change is a pure refactor. The repo's test command comes from its manifests (a `test` script in `package.json`, `swift test` for `Package.swift`, `go test ./...`, `pytest`, `cargo test`, a `test` target in a `Makefile` or `justfile`). It runs once, with a five-minute timeout, when the reviewed tree is the checked-out one: working-tree mode, `--base`, or a `--branch` or `--commit` that names `HEAD`. The outcome is `<command>: passed`, `<command>: N failing` with each failing test's name and file, or `not run: <reason>`.
 
