@@ -1,5 +1,7 @@
 # Drawer vs Dialog
 
+Which container adds or changes data is decided in the repo's `DESIGN-LANGUAGE.md`. This file covers reading, confirming, and how each container is built.
+
 ## Drawer — Detail Without Losing Context
 
 The drawer is a parallel reading pane, not a navigation event. The parent list stays visible and interactive; clicking a different item swaps drawer content with no close/reopen cycle. Closing preserves scroll position. Mental model: "I'm still on the same page, looking at one thing more closely."
@@ -36,9 +38,8 @@ The dialog is a decision checkpoint. It appears when the user commits to somethi
 - Reading or inspecting data — that's a drawer.
 - Low-stakes toggles (filters, view options) — those are inline.
 - Content that benefits from comparison with the parent page — dialog blocks the page, drawer doesn't.
-- User needs to reference the list while filling out the form — use a drawer with a form inside.
 
-**Content budget:** Completable in one action. If the dialog requires scrolling, tabs, or multi-step navigation, it is too heavy. Ideal: context line (what you're acting on) + input fields (what you're deciding) + two buttons (confirm / cancel). At most 3–5 fields, since each extra field delays the one decision the dialog exists for. No embedded tables or lists. If the user needs to read extensively before acting → drawer with a CTA. If more than one screen of fields → a dedicated form page.
+**Content budget:** Completable in one action. If the dialog requires scrolling, tabs, or multi-step navigation, it is too heavy. Ideal: context line (what you're acting on) + input fields (what you're deciding) + two buttons (confirm / cancel). At most 3–5 fields, since each extra field delays the one decision the dialog exists for. No embedded tables or lists. If the user needs to read extensively before acting → drawer with a CTA.
 
 **Sizing:**
 - Small — confirmations with no input.

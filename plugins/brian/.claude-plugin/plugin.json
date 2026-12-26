@@ -1,6 +1,6 @@
 {
   "name": "brian",
-  "version": "4.7.2",
+  "version": "4.8.0",
   "description": "Bundled skills: autopilot, commit, dev-server, diagnose, pr, prompting, scrutinize, setup-coding-standard, show-me, teach, writing.",
   "author": {
     "name": "Brian Pham",

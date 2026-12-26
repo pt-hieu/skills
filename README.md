@@ -30,7 +30,7 @@ I build a lot of LLM agents and skills, and all of them run on prose a model rea
 
 ### 4. When I'm building UI: `design`
 
-`principles` collects the UI design rules I'd otherwise re-explain on every project: component patterns, formatting, interaction defaults, motion, and touch. Claude loads it when it touches frontend code.
+`principles` collects the UI design rules I'd otherwise re-explain on every project: component patterns, formatting, interaction defaults, motion, and touch. Claude loads it when it touches frontend code. A repo's own `DESIGN-LANGUAGE.md` wins over it.
 
 `prototype` builds a throwaway clickable flow inside an app that consumes my flyingsalmon design system, on its own worktree branch and from registry components. It runs on fake data with a scenario switcher, and adds design variants when the question compares directions.
 
@@ -49,7 +49,7 @@ I build a lot of LLM agents and skills, and all of them run on prose a model rea
 | `pr` | Write a pull request description that shows the change, the evidence that it works, and what merging puts at risk. |
 | `prompting` | Write the prose LLMs read (agent prompts, skills, subagent instructions, and handoffs), and remove instructions written for older models from an existing prompt surface, leaving the edits in the working tree. |
 | `scrutinize` | Review local code changes against Brian's house rules for cleanness (comments, reuse), security, tests, and the repo's own `CODING_STANDARDS.md`. |
-| `setup-coding-standard` | Write or update a repo's `CODING_STANDARDS.md` from a catalog of standards, picking the sections that fit the stack; write a `CODE_MAP.md` that guides an agent to the right files; list the generated files in `.ignore` so a search skips them; cut `CLAUDE.md` down to pointers at those files; and start a `DESIGN-LANGUAGE.md` in a personal project with a UI. |
+| `setup-coding-standard` | Write or update a repo's `CODING_STANDARDS.md` from a catalog of standards, picking the sections that fit the stack; write a `CODE_MAP.md` that guides an agent to the right files; list the generated files in `.ignore` so a search skips them; cut `CLAUDE.md` down to pointers at those files; and start a `DESIGN-LANGUAGE.md` in a personal project with a UI, with default design rules when it is a web app. |
 | `show-me` | Explain the current topic visually as pseudocode, a call tree, a component tree, a file tree, Mermaid, a diff, or a one-off HTML artifact, picking the smallest view that makes the point. |
 | `teach` | Build a lesson for a complete newbie: one scrolling desktop HTML page of levels from simple to complex, with storybook-style illustrations and self-playing animations, using up to five opus subagents. |
 | `writing` | Write and revise prose a human reads (essays, posts, docs) against rules distilled from the patterns that mark prose as machine-made. |

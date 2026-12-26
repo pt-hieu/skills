@@ -5,7 +5,9 @@ description: Use when building or reviewing any UI — applying layout/hierarchy
 
 # UI Design Principles
 
-When a project ships its own design-system skill (component library, brand rules), that skill wins on any conflict; this one fills the gaps.
+Read the repo's `DESIGN-LANGUAGE.md` first when it has one. It is the source of truth for how the product looks and behaves, so it wins on any conflict, followed by the project's own design-system skill (component library, brand rules); this skill fills the gaps.
+
+These topics are decided there and have no rule here: the copy, placement, and call to action of an empty state; capitalization; icons and colours for statuses and other fixed values; where the actions on an object go; and which container adds or changes data. When the repo has no rule for one of them, follow what its existing screens do and tell the user which rule is missing.
 
 ## The 9 principles
 
@@ -29,14 +31,13 @@ A build follows all nine. A review audits against all nine and names the princip
 
 ## Conventions
 
-- **Text casing** — Reserve ALL CAPS for short card/section titles; use sentence case for labels and navigation, and Title Case for chips and badges.
 - **Dates** — Display as `DD MMM YYYY` (e.g., "02 Feb 2026"), one format across the entire product so users never re-parse.
 - **Numbers** — Keep currency, percent, and compact-number formatting consistent everywhere. In a table cell, render a null/missing value as a single placeholder character, never as "null", "N/A", or a blank cell; in a stacked layout such as a card, omit the missing field's line. Pluralize every count by its value, so 1 reads "1 member".
 - **Long text** — Decide per field what a long value does. Wrap text that identifies something (names, titles in a detail view). Truncate secondary metadata at the end. Truncate in the middle when values differ at the end (file names, paths, emails sharing a domain). Clamp multi-line previews in cards to a fixed line count. Numbers, amounts, dates, and anything the user compares keep their full value on screen. A truncated value is readable in full in its detail view or drawer, following the tooltip rule in [references/interaction-patterns.md](references/interaction-patterns.md). To stress a surface with worst-case data, use the `design:break-ui` skill.
 
 ## Component states
 
-- **Empty** — Every surface shows an explicit empty state that explains WHY it's empty and what fills it. Make the copy actionable ("Add your first item to start tracking") and give it a primary CTA. For scheduled data, include timing context ("runs at 7 AM on weekdays"). Large surfaces use an illustration; small ones an icon + one line of copy.
+- **Empty** — Every surface that can be empty shows an explicit empty state, written as `DESIGN-LANGUAGE.md` says. For scheduled data, include timing context ("runs at 7 AM on weekdays"). Large surfaces use an illustration; small ones an icon + one line of copy.
 - **Error** — Every data-fetching surface shows the error and a retry path; keep any section header visible above the error so the user knows where it failed.
 - **Loading** — Every async operation has visible feedback. Mutations disable the trigger and show progress on it (spinner or gerund label like "Saving…"). Queries use skeletons that match the eventual layout (same heights, gaps, padding), not a bare page-level spinner.
 
@@ -51,10 +52,11 @@ A build follows all nine. A review audits against all nine and names the princip
 
 When reviewing a UI for visual consistency, cover each area below:
 
+- **The design language** — test the UI against every rule in the repo's `DESIGN-LANGUAGE.md`, when it has one.
 - **The 9 principles** — test the UI against each.
 - **Rules** — scan for accent stripes, off-scale font sizes, and text-opacity softening; record each occurrence with its location.
 - **Component states** — confirm every async, empty, and error surface has its state handled.
-- **Conventions** — verify text casing, dates, numbers, and long text against the rules above.
+- **Conventions** — verify dates, numbers, and long text against the rules above.
 - **Interaction, motion, and containers** — confirm cues match [references/interaction-patterns.md](references/interaction-patterns.md), container choices match [references/drawer-dialog.md](references/drawer-dialog.md), motion matches [references/motion.md](references/motion.md), and, when the UI ships to phones, touch behavior matches [references/touch.md](references/touch.md).
 
 The audit is done when every area above is covered and every violation is listed with a file/location and the rule it breaks, ordered so the ones that do the most damage to the user come first: a hierarchy failure leads, a casing slip trails. Every listed violation was seen at its location, not inferred from a pattern elsewhere. A deviation the project's own design system documents as a chosen exception is noted as such and kept out of the list, since that system wins on conflicts.
